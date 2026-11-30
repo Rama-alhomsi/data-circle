@@ -80,3 +80,6 @@ Per CDC guidelines the data is used for statistical analysis only; we do not try
 |---|---|
 | Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation, feature importance, insights, dashboard, recommendations |
 | Uyazi Dube | Sprint 1 with Rama (cleaning notebook, merged into `src/cleaning.py`); Sprint 2: baseline comparison of logistic regression, random forest and gradient boosting |
+
+## 8. License
+The code and documentation are released under the [MIT License](../../LICENSE). The data is not part of this repository: the CDC survey data comes from [DrivenData](https://www.drivendata.org/competitions/66/flu-shot-learning/) and stays under its own terms of use.
