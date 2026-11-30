@@ -1,200 +1,66 @@
-# Flu Shot Learning: Predicting Vaccination Patterns
+# Flu Predictors: Predicting Vaccination Patterns
 
-## Project Overview
+> Author: **Rama Alhomsi** (Sprint 1 data cleaning together with **Uyazi Dube**) · ReDI School, Data Circle · Mentor: **[Name]**
 
-This project investigates factors associated with H1N1 and seasonal influenza vaccination uptake using data from the 2009 National H1N1 Flu Survey (NHFS), provided through the DrivenData Flu Shot Learning challenge.
+## 1. Objective
+Predict whether respondents of the 2009 National H1N1 Flu Survey (NHFS, CDC) received the **H1N1 vaccine** and the **seasonal flu vaccine**, and find out which factors are associated with the decision, so vaccination campaigns can be targeted better.
 
-The objective is to understand vaccination patterns, identify relevant demographic, socioeconomic, health-related, and behavioural factors, and prepare the dataset for predictive modelling.
+- Task: two binary classification targets (`h1n1_vaccine`, `seasonal_vaccine`)
+- Metric: mean ROC AUC over both targets
+- Source: [DrivenData: Flu Shot Learning](https://www.drivendata.org/competitions/66/flu-shot-learning/)
 
-## Research Questions
-
-- Which demographic and socioeconomic characteristics are associated with vaccination uptake?
-- How are health behaviours and opinions related to vaccination decisions?
-- What role do doctor's recommendations play in vaccination uptake?
-- Are the factors associated with H1N1 vaccination similar to those associated with seasonal influenza vaccination?
-
-## Dataset
-
-The training dataset contains survey responses from 26,707 respondents.
-
-The two target variables are:
-
-- `h1n1_vaccine`: Whether the respondent received the H1N1 vaccine.
-- `seasonal_vaccine`: Whether the respondent received the seasonal influenza vaccine.
-
-The dataset includes demographic information, health-related characteristics, opinions, and behavioural indicators.
-
-**Data source:** [DrivenData – Flu Shot Learning](https://www.drivendata.org/competitions/66/flu-shot-learning/)
-
-The raw CSV files are **not** stored in Git (DrivenData's data terms apply). Download them from the competition page and place them in `data/`:
-
-- `training_set_features.csv`
-- `training_set_labels.csv`
-- `test_set_features.csv`
-- `submission_format.csv`
-
-The documentation files `data_dictionary.md` and `processed_data_dictionary.md` are part of the repository.
-
-## Project Structure
-
-```text
-flu-predictors/
-│
-├── data/
-│   ├── (CSV files from DrivenData go here; not tracked by Git)
-│   ├── data_dictionary.md
-│   └── processed_data_dictionary.md
-│
-├── notebooks/
-│   ├── 01_exploratory_data_analysis_rama.ipynb
-│   ├── 02_data_cleaning_rama_uyazi.ipynb
-│   └── 03_hypothesis_testing_rama.ipynb
-│
-├── reports/
-│   ├── eda_report.md
-│   └── cleaning_changes.md
-│
-├── src/
-│   ├── README.md
-│   ├── __init__.py
-│   ├── cleaning.py
-│   └── hypothesis.py
-│
+## 2. Repository structure
+```
+├── data/            # data_dictionary.md, processed_data_dictionary.md (download the CSV files from DrivenData; they are git-ignored)
+├── notebooks/       # numbered notebooks, one per step
+├── reports/         # eda_report.md, cleaning_changes.md, modelling_decisions.md, model_results.json
+├── src/             # reusable code: cleaning, features, hypothesis tests, modelling, training
 ├── requirements.txt
-├── workflow.md
+├── workflow.md      # plan, tickets, retrospectives, decision log
 └── README.md
 ```
 
-## Project Workflow
+| Notebook | Content |
+|---|---|
+| `01_exploratory_data_analysis_rama` | Distributions and vaccination rates by group |
+| `02_data_cleaning_rama_uyazi` | Cleaning decisions and the cleaned tables |
+| `03_hypothesis_testing_rama` | Tests of H1 to H6 with effect sizes |
+| `04_feature_engineering_rama` | Engineered features and their effect |
+| `05_baseline_models_rama` | Logistic regression, random forest, gradient boosting |
+| `06_tuning_and_evaluation_rama` | Tuning, metrics, ROC curves, experiment log |
 
-### 1. Exploratory Data Analysis (EDA)
-
-- Examined dataset structure and variable distributions.
-- Investigated missing values and potential data-quality issues.
-- Explored relationships between demographic, behavioural, and health-related variables.
-- Compared vaccination uptake across different respondent groups.
-- Investigated missingness patterns and their relationship with vaccination outcomes.
-
-### 2. Data Cleaning and Preparation
-
-Implemented reusable preprocessing functions in `src/cleaning.py` to prepare the survey data for statistical analysis and future predictive modelling.
-
-The preparation process includes:
-
-- Standardizing text values and categorical labels.
-- Creating missing-value indicators and counting skipped answers.
-- Distinguishing structurally inapplicable employment information from genuinely missing responses.
-- Grouping infrequent employment categories using thresholds learned from the training data.
-- Creating ordinal representations of age, education, and income categories.
-- Applying numeric mode imputation using values learned from the training dataset.
-- Validating respondent identifiers, value ranges, missing values, row counts, and target integrity.
-- Applying consistent preprocessing rules to training and test datasets.
-
-**Validation results:**
-
-- Prepared 26,707 training records and 26,708 test records.
-- Confirmed that respondent IDs are unique.
-- Confirmed that no missing values remain after preprocessing.
-- Confirmed that training and test datasets have matching feature columns.
-- Confirmed that vaccination target values and overall vaccination rates remain unchanged after cleaning.
-
-The preprocessing functions are reusable and use training-derived information when preparing the test dataset to reduce data leakage.
-
-A scikit-learn preprocessing pipeline with fold-specific imputation is planned for the predictive modelling stage.
-
-### 3. Hypothesis Testing
-
-Investigated relationships between vaccination outcomes and selected survey variables using:
-
-- Chi-square tests.
-- Cramér's V.
-- Spearman correlation.
-- Confidence intervals.
-- Odds ratios.
-
-The analysis also considered potential confounding factors and the limitations of interpreting observational survey data.
-
-### 4. Predictive Modelling
-
-Predictive modelling is a planned next stage. The prepared dataset will be used to develop and evaluate classification models for both vaccination outcomes.
-
-## Technologies
-
-- Python
-- pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- SciPy
-- Jupyter Notebook
-- Git and GitHub
-
-Additional libraries listed in `requirements.txt` support planned modelling and dashboard development.
-
-## Key Analytical Insights
-
-The hypothesis-testing analysis identified several associations worth investigating further:
-
-- Doctor recommendations were strongly associated with both H1N1 and seasonal vaccination uptake.
-- H1N1 and seasonal vaccination decisions were positively associated. Respondents vaccinated against H1N1 were also more likely to have received the seasonal vaccine.
-- Age showed an association with seasonal vaccination.
-- Preventive health behaviours showed a positive relationship with vaccination uptake, although the observed correlations were relatively weak.
-
-These findings describe associations in observational survey data and should not be interpreted as evidence of causation.
-
-## Limitations
-
-- The dataset is based on self-reported survey responses.
-- Missing information may introduce bias.
-- Observed associations do not establish causal relationships.
-- The survey reflects vaccination patterns in 2009 and may not represent current behaviour.
-
-## Project Status
-
-**Completed**
-
-- Exploratory data analysis.
-- Data cleaning and preparation.
-- Initial hypothesis testing.
-
-**In Progress / Planned**
-
-- Further feature engineering.
-- Predictive modelling.
-- Model evaluation and comparison.
-- Final presentation of results.
-
-For more details about project tasks and collaboration, see [`workflow.md`](workflow.md).
-
-## Installation
-
-Clone the repository:
-
+## 3. Setup
 ```bash
-git clone https://github.com/Rama-alhomsi/data-circle.git
-```
-
-Navigate to the project directory:
-
-```bash
+git clone https://github.com/<user>/data-circle.git
 cd data-circle/projects/flu-predictors
-```
-
-Install the dependencies:
-
-```bash
+python3 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+Download the four CSV files from DrivenData into `data/`: `training_set_features.csv`, `training_set_labels.csv`, `test_set_features.csv`, `submission_format.csv`.
 
-Launch Jupyter Notebook:
+## 4. How to reproduce
+1. Run the notebooks in numeric order (`01` to `06`). Notebook 06 takes a few minutes up to about 15 minutes.
+   Optional: `python src/holdout_check.py` runs the 80/20 hold-out check and writes `reports/holdout_results.json`.
+2. Train the final models and write predictions:
+   ```bash
+   python src/train_model.py
+   ```
+   This creates `models/*.joblib` and `data/processed/submission.csv` (both git-ignored).
+3. Dashboard (Sprint 3): `streamlit run src/app.py`
 
-```bash
-jupyter notebook
-```
+## 5. Key findings
+| Sprint | Summary |
+|---|---|
+| 1: EDA | About 21 % got the H1N1 vaccine and 47 % the seasonal one. A **doctor's recommendation** is the strongest factor for H1N1 (+40 percentage points), followed by perceived risk and perceived vaccine effectiveness. **Age** matters a lot for seasonal flu (28 % at 18-34, 67 % at 65+) but little for H1N1. Skipped questions carry information (missing insurance answer: 11 % vs 30 % H1N1 uptake). Details: `reports/eda_report.md` |
+| 2: Modelling | Gradient boosting is best: **mean ROC AUC 0.867** (H1N1 0.872, seasonal 0.863, 5-fold CV). Logistic regression is only about 0.008 to 0.009 behind. On a single 80/20 hold-out split the tuned model scores 0.866 for both targets (`reports/holdout_results.json`). Missing-value flags helped; engineered scores changed the AUC by less than 0.001. Details: `reports/modelling_decisions.md` |
+| 3: Insights | _To be completed_ |
 
-**Project focus:** Understanding vaccination patterns through data analysis and statistical investigation.
+## 6. Ethics and data use
+Per CDC guidelines the data is used for statistical analysis only; we do not try to identify individuals or link the data with other identifiable datasets. The data is self-reported and old (2009 to 2010), missing answers are not random, and the model finds associations, not causes. Do not use it to make decisions about individuals.
 
-## Contributors
-
-- **Rama Alhomsi:** project lead; EDA, cleaning, hypothesis testing and all later work.
-- **Uyazi Dube:** Sprint 1 data-cleaning notebook, whose ideas were merged into `src/cleaning.py` (see `reports/cleaning_changes.md`). Left the project after Sprint 1.
+## 7. Contributors
+| Name | Focus |
+|---|---|
+| Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation |
+| Uyazi Dube | Sprint 1: original data-cleaning notebook (merged into `src/cleaning.py`); left the project after Sprint 1 |

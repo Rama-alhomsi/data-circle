@@ -70,16 +70,16 @@ Results are in `reports/eda_report.md`.
 ### Sprint 2: Modelling (weeks 4-6)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | Mentor or peer | 1.9 | In Progress |
-| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | Mentor or peer | 1.9 | In Progress |
-| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | Mentor or peer | 2.1, 2.2 | In Progress |
-| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Rama | Mentor or peer | 2.3 | In Progress |
-| 2.5 | Random forest | Rama | Mentor or peer | 2.3 | In Progress |
-| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Rama | Mentor or peer | 2.3 | In Progress |
-| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | Mentor or peer | 2.4-2.6 | In Progress |
-| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | Mentor or peer | 2.7 | In Progress |
-| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | Mentor or peer | 2.4 | In Progress |
-| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | Mentor or peer | all | In Progress |
+| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | Mentor or peer | 1.9 | Review |
+| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | Mentor or peer | 1.9 | Review |
+| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | Mentor or peer | 2.1, 2.2 | Review |
+| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Rama | Mentor or peer | 2.3 | Review |
+| 2.5 | Random forest | Rama | Mentor or peer | 2.3 | Review |
+| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Rama | Mentor or peer | 2.3 | Review |
+| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | Mentor or peer | 2.4-2.6 | Review |
+| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | Mentor or peer | 2.7 | Review |
+| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | Mentor or peer | 2.4 | Review |
+| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | Mentor or peer | all | Review |
 | 2.11 | Optional: ensemble, XGBoost comparison, DrivenData submission | Rama | Mentor or peer | 2.7 | Not Started |
 
 ### Sprint 3: Insights and deployment (weeks 7-9)

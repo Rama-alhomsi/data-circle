@@ -1,0 +1,236 @@
+{
+ "ablation": {
+  "raw (no cleaning rules, no flags)|logreg|h1n1_vaccine": [
+   0.8341632950983214,
+   0.0041997851795998785
+  ],
+  "raw (no cleaning rules, no flags)|logreg|seasonal_vaccine": [
+   0.8534713302228187,
+   0.0029226318152782674
+  ],
+  "raw (no cleaning rules, no flags)|hgb|h1n1_vaccine": [
+   0.8408055581900415,
+   0.004387338784340138
+  ],
+  "raw (no cleaning rules, no flags)|hgb|seasonal_vaccine": [
+   0.8599279938667557,
+   0.0028625923439651486
+  ],
+  "cleaned + flags|logreg|h1n1_vaccine": [
+   0.8614749317366982,
+   0.0038523579689714845
+  ],
+  "cleaned + flags|logreg|seasonal_vaccine": [
+   0.8543293893033906,
+   0.0026328724613311643
+  ],
+  "cleaned + flags|hgb|h1n1_vaccine": [
+   0.8702767057900058,
+   0.004138430727032207
+  ],
+  "cleaned + flags|hgb|seasonal_vaccine": [
+   0.8631974919129002,
+   0.0029942734092970992
+  ],
+  "cleaned + flags + engineered|logreg|h1n1_vaccine": [
+   0.861905395765205,
+   0.003796268800251528
+  ],
+  "cleaned + flags + engineered|logreg|seasonal_vaccine": [
+   0.8548742376864876,
+   0.0029149740496730303
+  ],
+  "cleaned + flags + engineered|hgb|h1n1_vaccine": [
+   0.8708194212541811,
+   0.00403171025903123
+  ],
+  "cleaned + flags + engineered|hgb|seasonal_vaccine": [
+   0.8626271098807669,
+   0.0032303364518310096
+  ]
+ },
+ "baseline_cv": {
+  "logreg|h1n1_vaccine": [
+   0.861905395765205,
+   0.003796268800251528
+  ],
+  "logreg|seasonal_vaccine": [
+   0.8548742376864876,
+   0.0029149740496730303
+  ],
+  "rf|h1n1_vaccine": [
+   0.8640124452868484,
+   0.004684286064144374
+  ],
+  "rf|seasonal_vaccine": [
+   0.8567425446005812,
+   0.0035926002247755498
+  ],
+  "hgb|h1n1_vaccine": [
+   0.8708194212541811,
+   0.00403171025903123
+  ],
+  "hgb|seasonal_vaccine": [
+   0.8626271098807669,
+   0.0032303364518310096
+  ]
+ },
+ "tuned_search": {
+  "logreg|h1n1_vaccine": {
+   "params": {
+    "C": 0.1
+   },
+   "cv_auc": 0.8622027527770838
+  },
+  "logreg|seasonal_vaccine": {
+   "params": {
+    "C": 0.3
+   },
+   "cv_auc": 0.8548947585394486
+  },
+  "hgb|h1n1_vaccine": {
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 20,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 10
+   },
+   "cv_auc": 0.8703446878033877
+  },
+  "hgb|seasonal_vaccine": {
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 20,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 10
+   },
+   "cv_auc": 0.8632788835543691
+  },
+  "rf|h1n1_vaccine": {
+   "params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "max_depth": null
+   },
+   "cv_auc": 0.8632144371037782
+  },
+  "rf|seasonal_vaccine": {
+   "params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "max_depth": null
+   },
+   "cv_auc": 0.8560704771744535
+  }
+ },
+ "final_cv": {
+  "logreg|h1n1_vaccine": [
+   0.8622027527770838,
+   0.003829137790582545
+  ],
+  "logreg|seasonal_vaccine": [
+   0.8548947585394486,
+   0.0028586130934030018
+  ],
+  "hgb|h1n1_vaccine": [
+   0.871708677115479,
+   0.003924894543992844
+  ],
+  "hgb|seasonal_vaccine": [
+   0.8628314480113526,
+   0.0033775453744553595
+  ],
+  "rf|h1n1_vaccine": [
+   0.8633414525575572,
+   0.004961950932573965
+  ],
+  "rf|seasonal_vaccine": [
+   0.8570416461605465,
+   0.0032818144554047695
+  ]
+ },
+ "chosen": {
+  "h1n1_vaccine": {
+   "model": "hgb",
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 20,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 10
+   },
+   "cv_auc_mean": 0.871708677115479,
+   "cv_auc_std": 0.003924894543992844
+  },
+  "seasonal_vaccine": {
+   "model": "hgb",
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 20,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 10
+   },
+   "cv_auc_mean": 0.8628314480113526,
+   "cv_auc_std": 0.0033775453744553595
+  }
+ },
+ "evaluation": {
+  "h1n1_vaccine": {
+   "oof_auc": 0.8716273960011243,
+   "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8565919047440745,
+    "precision": 0.7330637007077856,
+    "recall": 0.5111032781106803,
+    "f1": 0.6022845275181724,
+    "TN": 19977,
+    "FP": 1056,
+    "FN": 2774,
+    "TP": 2900
+   },
+   "at_best_f1": {
+    "threshold": 0.3,
+    "accuracy": 0.8352117422398622,
+    "precision": 0.5965710817781824,
+    "recall": 0.6929855481142051,
+    "f1": 0.6411740725642071,
+    "TN": 18374,
+    "FP": 2659,
+    "FN": 1742,
+    "TP": 3932
+   }
+  },
+  "seasonal_vaccine": {
+   "oof_auc": 0.862619088993709,
+   "at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.7859362713895234,
+    "precision": 0.7766430571569758,
+    "recall": 0.7583433856051468,
+    "f1": 0.7673841396427554,
+    "TN": 11560,
+    "FP": 2712,
+    "FN": 3005,
+    "TP": 9430
+   },
+   "at_best_f1": {
+    "threshold": 0.38,
+    "accuracy": 0.7775864005691392,
+    "precision": 0.7257873878884794,
+    "recall": 0.8394853236831524,
+    "f1": 0.77850697292863,
+    "TN": 10328,
+    "FP": 3944,
+    "FN": 1996,
+    "TP": 10439
+   }
+  }
+ },
+ "mean_cv_auc_chosen": 0.8672700625634158,
+ "notes": "ROC AUC from stratified 5-fold CV, seed 42. Tuning used 3-fold random search, so tuned scores are slightly optimistic."
+}
