@@ -64,3 +64,10 @@ Per CDC guidelines the data is used for statistical analysis only; we do not try
 |---|---|
 | Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation |
 | Uyazi Dube | Sprint 1 with Rama (cleaning notebook, merged into `src/cleaning.py`); Sprint 2: baseline comparison of logistic regression, random forest and gradient boosting |
+
+## Dashboard (Sprint 3)
+```bash
+cd projects/flu-predictors
+streamlit run dashboard/app.py
+```
+Shows the scores on the hidden 20 %, what the model relies on, vaccination rates by answer, a small "try it" demo and the limits. Needs the two training CSV files in `data/`.
