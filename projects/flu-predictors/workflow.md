@@ -88,9 +88,9 @@ Results are in `reports/eda_report.md`.
 | 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor | 2.7 | Complete |
 | 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | Mentor | 3.1 | Complete |
 | 3.3 | Compare insights across models; relate back to H1-H6 | Rama | Mentor | 3.2 | Complete |
-| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor | 3.3 | Not Started |
+| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor | 3.3 | Complete |
 | 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | Mentor | 2.10 | Not Started |
-| 3.6 | Public-health recommendations | Rama | Mentor | 3.3 | Not Started |
+| 3.6 | Public-health recommendations | Rama | Mentor | 3.3 | Complete |
 | 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | Mentor | all | Not Started |
 
 ## 6. Ticket template
