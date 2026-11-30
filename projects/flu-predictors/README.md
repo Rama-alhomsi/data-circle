@@ -1,6 +1,6 @@
 # Flu Predictors: Predicting Vaccination Patterns
 
-> Author: **Rama Alhomsi** (Sprint 1 data cleaning together with **Uyazi Dube**) · ReDI School, Data Circle · Mentor: **[Name]**
+> Team: **Rama Alhomsi** & **Uyazi Dube** · ReDI School, Data Circle · Mentor: **Ecem**
 
 ## 1. Objective
 Predict whether respondents of the 2009 National H1N1 Flu Survey (NHFS, CDC) received the **H1N1 vaccine** and the **seasonal flu vaccine**, and find out which factors are associated with the decision, so vaccination campaigns can be targeted better.
@@ -63,4 +63,4 @@ Per CDC guidelines the data is used for statistical analysis only; we do not try
 | Name | Focus |
 |---|---|
 | Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation |
-| Uyazi Dube | Sprint 1: original data-cleaning notebook (merged into `src/cleaning.py`); left the project after Sprint 1 |
+| Uyazi Dube | Sprint 1 with Rama (cleaning notebook, merged into `src/cleaning.py`); Sprint 2: baseline comparison of logistic regression, random forest and gradient boosting |

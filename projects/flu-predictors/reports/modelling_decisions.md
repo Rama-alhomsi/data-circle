@@ -1,6 +1,6 @@
 # Modelling decisions (Sprint 2)
 
-**Author:** Rama Alhomsi · Notebooks `04`, `05`, `06` · Code: `src/features.py`, `src/modeling.py`, `src/train_model.py`
+**Team:** Rama Alhomsi and Uyazi Dube · Notebooks `04`, `05`, `06` · Code: `src/features.py`, `src/modeling.py`, `src/train_model.py`
 Every number comes from stratified 5-fold cross-validation on the 26,707 training respondents (seed 42), scored with ROC AUC. The full experiment log is `reports/model_results.json`.
 
 ## 1. Results in one table
@@ -77,6 +77,9 @@ Then add `"XGBoost": "xgb"` to `MODELS` in notebook 05 and compare. Add `xgboost
 - Tuning used 3-fold CV and evaluation used 5-fold CV on the same data, so scores are slightly optimistic. The honest test is the DrivenData test set (ticket 2.11).
 - The data is self-reported survey data from 2009 to 2010. High scores do not mean the model explains *why* people vaccinate: opinions can be a result of vaccination, and a doctor's recommendation can depend on age and health.
 - Sprint 3 will look at feature importance to relate the model back to H1 to H6.
+
+## Credits
+The first comparison of logistic regression, random forest and gradient boosting was done by Uyazi Dube. Rama Alhomsi added the engineered features, tuning, evaluation, the 80/20 hold-out check and the final models.
 
 ## Single 80/20 hold-out check
 `src/holdout_check.py` trains on 80 % of the people (21,365) and tests on the hidden 20 % (5,342), stratified by target, with everything learned from the 80 % only. ROC AUC on the hidden 20 %:

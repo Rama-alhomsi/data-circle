@@ -1,7 +1,7 @@
 # Workflow & Project Plan
 
-**Author:** Rama Alhomsi. Uyazi Dube worked on Sprint 1 (data cleaning) and left the project afterwards, so Sprints 2 and 3 are done by one person.
-Every pull request is reviewed by the mentor or a peer from the Data Circle when possible; otherwise Rama reviews her own PR with the checklist in section 1 before merging.
+**Team:** Rama Alhomsi and Uyazi Dube · **Mentor:** Ecem
+Each ticket lists the people who did the work. Pull requests are reviewed by the mentor or a peer from the Data Circle when possible; otherwise the author reads her own PR on GitHub and runs the notebook top to bottom before merging.
 Status values: Not Started / In Progress / Review / Complete. Track them on the GitHub issues and Project board.
 
 ## 1. Git workflow
@@ -46,52 +46,52 @@ Results are in `reports/eda_report.md`.
 ### Week 1: Setup
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 0.1 | Fork repo, add teammate and mentor, set `git config` | Rama | Uyazi | - | Complete |
-| 0.2 | Folder structure, `.gitignore`, `requirements.txt`, README skeleton | Rama | Uyazi | 0.1 | Complete |
-| 0.3 | Set up venv, install requirements, run a test notebook | Rama + Uyazi | Each other | 0.2 | Complete |
-| 0.4 | Download data into `data/`, review the data dictionary | Rama + Uyazi | Each other | 0.3 | Complete |
-| 0.5 | Agree on hypotheses and research questions | Rama + Uyazi | Each other | - | Complete |
-| 0.6 | Create GitHub Project board with these tickets | Rama + Uyazi | Each other | 0.1 | Complete |
+| 0.1 | Fork repo, add collaborators, set `git config` | Rama | - | - | Complete |
+| 0.2 | Folder structure, `.gitignore`, `requirements.txt`, README skeleton | Rama | - | 0.1 | Complete |
+| 0.3 | Set up venv, install requirements, run a test notebook | Rama | - | 0.2 | Complete |
+| 0.4 | Download data into `data/`, review the data dictionary | Rama | - | 0.3 | Complete |
+| 0.5 | Agree on hypotheses and research questions | Rama | - | - | Complete |
+| 0.6 | Create GitHub Project board with these tickets | Rama | - | 0.1 | Complete |
 
 ### Sprint 1: EDA (weeks 2-3)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 1.1 | Data quality: types, duplicates, ranges, merge features and labels | Rama | Uyazi | 0.4 | Complete |
-| 1.2 | Missing-value analysis and strategy (including missingness vs. target) | Rama | Uyazi | 1.1 | Complete |
-| 1.3 | Target distribution, imbalance, target correlation (H5, RQ4) | Rama | Uyazi | 1.1 | Complete |
-| 1.4 | Demographics vs. uptake (H2, RQ1, 2, 5) | Rama | Uyazi | 1.2 | Complete |
-| 1.5 | Opinions and risk perception vs. uptake (H1, H4) | Rama | Uyazi | 1.2 | Complete |
-| 1.6 | Behaviours, doctor recommendation, health factors vs. uptake (H3, H6, RQ3, 6) | Rama | Uyazi | 1.2 | Complete |
-| 1.7 | Reorganise high-cardinality categoricals (`employment_*`, `hhs_geo_region`) | Rama | Uyazi | 1.2 | Complete |
-| 1.8 | Correlation analysis (Cramér's V / Spearman), multicollinearity | Rama | Uyazi | 1.4-1.6 | Complete |
+| 1.1 | Data quality: types, duplicates, ranges, merge features and labels | Rama + Uyazi | Each other | 0.4 | Complete |
+| 1.2 | Missing-value analysis and strategy (including missingness vs. target) | Rama + Uyazi | Each other | 1.1 | Complete |
+| 1.3 | Target distribution, imbalance, target correlation (H5, RQ4) | Rama + Uyazi | Each other | 1.1 | Complete |
+| 1.4 | Demographics vs. uptake (H2, RQ1, 2, 5) | Rama + Uyazi | Each other | 1.2 | Complete |
+| 1.5 | Opinions and risk perception vs. uptake (H1, H4) | Rama + Uyazi | Each other | 1.2 | Complete |
+| 1.6 | Behaviours, doctor recommendation, health factors vs. uptake (H3, H6, RQ3, 6) | Rama + Uyazi | Each other | 1.2 | Complete |
+| 1.7 | Reorganise high-cardinality categoricals (`employment_*`, `hhs_geo_region`) | Rama + Uyazi | Each other | 1.2 | Complete |
+| 1.8 | Correlation analysis (Cramér's V / Spearman), multicollinearity | Rama + Uyazi | Each other | 1.4-1.6 | Complete |
 | 1.9 | Data cleaning notebook and `src/cleaning.py` (merged from both notebooks) | Uyazi + Rama | Each other | 1.2, 1.7 | Complete |
 | 1.10 | EDA report in `reports/` and 5-minute pitch 1 | Rama + Uyazi | Each other | all | Review |
 
 ### Sprint 2: Modelling (weeks 4-6)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | Mentor or peer | 1.9 | Review |
-| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | Mentor or peer | 1.9 | Review |
-| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | Mentor or peer | 2.1, 2.2 | Review |
-| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Rama | Mentor or peer | 2.3 | Review |
-| 2.5 | Random forest | Rama | Mentor or peer | 2.3 | Review |
-| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Rama | Mentor or peer | 2.3 | Review |
-| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | Mentor or peer | 2.4-2.6 | Review |
-| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | Mentor or peer | 2.7 | Review |
-| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | Mentor or peer | 2.4 | Review |
-| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | Mentor or peer | all | Review |
-| 2.11 | Optional: ensemble, XGBoost comparison, DrivenData submission | Rama | Mentor or peer | 2.7 | Not Started |
+| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | Mentor | 1.9 | Review |
+| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | Mentor | 1.9 | Review |
+| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | Mentor | 2.1, 2.2 | Review |
+| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Uyazi + Rama | Mentor | 2.3 | Review |
+| 2.5 | Random forest | Uyazi + Rama | Mentor | 2.3 | Review |
+| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Uyazi + Rama | Mentor | 2.3 | Review |
+| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | Mentor | 2.4-2.6 | Review |
+| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | Mentor | 2.7 | Review |
+| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | Mentor | 2.4 | Review |
+| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | Mentor | all | Review |
+| 2.11 | Optional: ensemble, XGBoost comparison, DrivenData submission | Rama | Mentor | 2.7 | Not Started |
 
 ### Sprint 3: Insights and deployment (weeks 7-9)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor or peer | 2.7 | Not Started |
-| 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | Mentor or peer | 3.1 | Not Started |
-| 3.3 | Compare insights across models; relate back to H1-H6 | Rama | Mentor or peer | 3.2 | Not Started |
-| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor or peer | 3.3 | Not Started |
-| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | Mentor or peer | 2.10 | Not Started |
-| 3.6 | Public-health recommendations | Rama | Mentor or peer | 3.3 | Not Started |
-| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | Mentor or peer | all | Not Started |
+| 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor | 2.7 | Not Started |
+| 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | Mentor | 3.1 | Not Started |
+| 3.3 | Compare insights across models; relate back to H1-H6 | Rama | Mentor | 3.2 | Not Started |
+| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor | 3.3 | Not Started |
+| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | Mentor | 2.10 | Not Started |
+| 3.6 | Public-health recommendations | Rama | Mentor | 3.3 | Not Started |
+| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | Mentor | all | Not Started |
 
 ## 6. Ticket template
 ```
@@ -110,7 +110,7 @@ Results are in `reports/eda_report.md`.
 ### Sprint 1
 - **Went well:** two independent cleaning notebooks reached the same result and were merged into one shared module; hypothesis tests gave clear evidence; every step is reproducible from the notebooks.
 - **To improve:** keep one terminal for Git commands; use `git status` before every commit; protect `main` so an accidental delete cannot land there; agree on names and conventions (labels, file names) before writing code.
-- **Challenges:** the teammate left after Sprint 1, so the work was reorganised for one person; an accidental deletion on GitHub was restored with a revert; Jupyter kernel setup in VS Code; `.DS_Store` and data files nearly committed.
+- **Challenges:** an accidental deletion on GitHub was restored with a revert; Jupyter kernel setup in VS Code; `.DS_Store` and data files nearly committed.
 
 ### Sprint 2
 _To be written at the end of the sprint._
@@ -132,4 +132,3 @@ _To be written at the end of the sprint._
 | 2 | scikit-learn HistGradientBoosting instead of XGBoost | See `reports/modelling_decisions.md` |
 | 2 | ROC AUC as the main metric | Competition metric; independent of the class imbalance |
 | 2 | Also report a single 80/20 hold-out split (`src/holdout_check.py`) | Easy to explain to a non-technical audience; agrees with the 5-fold CV |
-| 2 | Continue alone after Sprint 1 | Teammate left; Sprint 3 core items first, dashboard optional |
