@@ -1,0 +1,654 @@
+{
+  "h1n1_vaccine": {
+    "top": [
+      {
+        "feature": "health_insurance_missing",
+        "auc_drop": 0.059,
+        "spread": 0.004
+      },
+      {
+        "feature": "doctor_recc_h1n1",
+        "auc_drop": 0.0425,
+        "spread": 0.0019
+      },
+      {
+        "feature": "opinion_h1n1_vacc_effective",
+        "auc_drop": 0.0291,
+        "spread": 0.0024
+      },
+      {
+        "feature": "opinion_h1n1_risk",
+        "auc_drop": 0.0222,
+        "spread": 0.0016
+      },
+      {
+        "feature": "doctor_x_risk_h1n1",
+        "auc_drop": 0.0065,
+        "spread": 0.0008
+      },
+      {
+        "feature": "doctor_recc_seasonal",
+        "auc_drop": 0.0048,
+        "spread": 0.0008
+      },
+      {
+        "feature": "employment_industry",
+        "auc_drop": 0.0041,
+        "spread": 0.0004
+      },
+      {
+        "feature": "opinion_seas_risk",
+        "auc_drop": 0.0038,
+        "spread": 0.0008
+      },
+      {
+        "feature": "age_group_ord",
+        "auc_drop": 0.0033,
+        "spread": 0.0005
+      },
+      {
+        "feature": "health_worker",
+        "auc_drop": 0.0026,
+        "spread": 0.0009
+      },
+      {
+        "feature": "sex",
+        "auc_drop": 0.0021,
+        "spread": 0.0005
+      },
+      {
+        "feature": "n_missing_answers",
+        "auc_drop": 0.002,
+        "spread": 0.0002
+      }
+    ],
+    "all": [
+      {
+        "feature": "health_insurance_missing",
+        "auc_drop": 0.059,
+        "spread": 0.004
+      },
+      {
+        "feature": "doctor_recc_h1n1",
+        "auc_drop": 0.0425,
+        "spread": 0.0019
+      },
+      {
+        "feature": "opinion_h1n1_vacc_effective",
+        "auc_drop": 0.0291,
+        "spread": 0.0024
+      },
+      {
+        "feature": "opinion_h1n1_risk",
+        "auc_drop": 0.0222,
+        "spread": 0.0016
+      },
+      {
+        "feature": "doctor_x_risk_h1n1",
+        "auc_drop": 0.0065,
+        "spread": 0.0008
+      },
+      {
+        "feature": "doctor_recc_seasonal",
+        "auc_drop": 0.0048,
+        "spread": 0.0008
+      },
+      {
+        "feature": "employment_industry",
+        "auc_drop": 0.0041,
+        "spread": 0.0004
+      },
+      {
+        "feature": "opinion_seas_risk",
+        "auc_drop": 0.0038,
+        "spread": 0.0008
+      },
+      {
+        "feature": "age_group_ord",
+        "auc_drop": 0.0033,
+        "spread": 0.0005
+      },
+      {
+        "feature": "health_worker",
+        "auc_drop": 0.0026,
+        "spread": 0.0009
+      },
+      {
+        "feature": "sex",
+        "auc_drop": 0.0021,
+        "spread": 0.0005
+      },
+      {
+        "feature": "n_missing_answers",
+        "auc_drop": 0.002,
+        "spread": 0.0002
+      },
+      {
+        "feature": "opinion_seas_sick_from_vacc",
+        "auc_drop": 0.0018,
+        "spread": 0.0004
+      },
+      {
+        "feature": "opinion_h1n1_sick_from_vacc",
+        "auc_drop": 0.0018,
+        "spread": 0.0006
+      },
+      {
+        "feature": "doctor_recc_h1n1_missing",
+        "auc_drop": 0.0018,
+        "spread": 0.0005
+      },
+      {
+        "feature": "health_insurance",
+        "auc_drop": 0.0016,
+        "spread": 0.0006
+      },
+      {
+        "feature": "h1n1_risk_perception",
+        "auc_drop": 0.0013,
+        "spread": 0.0006
+      },
+      {
+        "feature": "opinion_seas_vacc_effective",
+        "auc_drop": 0.001,
+        "spread": 0.0005
+      },
+      {
+        "feature": "education_ord",
+        "auc_drop": 0.0009,
+        "spread": 0.0004
+      },
+      {
+        "feature": "race",
+        "auc_drop": 0.0008,
+        "spread": 0.0002
+      },
+      {
+        "feature": "h1n1_knowledge",
+        "auc_drop": 0.0008,
+        "spread": 0.0004
+      },
+      {
+        "feature": "census_msa",
+        "auc_drop": 0.0008,
+        "spread": 0.0002
+      },
+      {
+        "feature": "doctor_x_risk_seasonal",
+        "auc_drop": 0.0007,
+        "spread": 0.0002
+      },
+      {
+        "feature": "h1n1_concern",
+        "auc_drop": 0.0006,
+        "spread": 0.0002
+      },
+      {
+        "feature": "behavioral_antiviral_meds",
+        "auc_drop": 0.0006,
+        "spread": 0.0003
+      },
+      {
+        "feature": "hhs_geo_region",
+        "auc_drop": 0.0006,
+        "spread": 0.0002
+      },
+      {
+        "feature": "employment_occupation",
+        "auc_drop": 0.0006,
+        "spread": 0.0003
+      },
+      {
+        "feature": "education_missing",
+        "auc_drop": 0.0005,
+        "spread": 0.0002
+      },
+      {
+        "feature": "rent_or_own_missing",
+        "auc_drop": 0.0005,
+        "spread": 0.0002
+      },
+      {
+        "feature": "priority_group",
+        "auc_drop": 0.0003,
+        "spread": 0.0006
+      },
+      {
+        "feature": "income_poverty_missing",
+        "auc_drop": 0.0003,
+        "spread": 0.0001
+      },
+      {
+        "feature": "preventive_behavior_score",
+        "auc_drop": 0.0003,
+        "spread": 0.0001
+      },
+      {
+        "feature": "rent_or_own",
+        "auc_drop": 0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "marital_status_missing",
+        "auc_drop": 0.0002,
+        "spread": 0.0
+      },
+      {
+        "feature": "income_ord",
+        "auc_drop": 0.0001,
+        "spread": 0.0002
+      },
+      {
+        "feature": "behavioral_outside_home",
+        "auc_drop": 0.0001,
+        "spread": 0.0
+      },
+      {
+        "feature": "employment_status_missing",
+        "auc_drop": 0.0001,
+        "spread": 0.0
+      },
+      {
+        "feature": "child_under_6_months",
+        "auc_drop": 0.0001,
+        "spread": 0.0002
+      },
+      {
+        "feature": "employment_status",
+        "auc_drop": 0.0,
+        "spread": 0.0002
+      },
+      {
+        "feature": "behavioral_avoidance",
+        "auc_drop": 0.0,
+        "spread": 0.0001
+      },
+      {
+        "feature": "behavioral_face_mask",
+        "auc_drop": 0.0,
+        "spread": 0.0003
+      },
+      {
+        "feature": "household_children_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "doctor_recc_seasonal_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "seasonal_risk_perception",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "behavioral_touch_face",
+        "auc_drop": -0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "household_adults_missing",
+        "auc_drop": -0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "household_children",
+        "auc_drop": -0.0001,
+        "spread": 0.0001
+      },
+      {
+        "feature": "marital_status",
+        "auc_drop": -0.0001,
+        "spread": 0.0002
+      },
+      {
+        "feature": "chronic_med_condition",
+        "auc_drop": -0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "household_adults",
+        "auc_drop": -0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "behavioral_wash_hands",
+        "auc_drop": -0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "behavioral_large_gatherings",
+        "auc_drop": -0.0004,
+        "spread": 0.0002
+      }
+    ]
+  },
+  "seasonal_vaccine": {
+    "top": [
+      {
+        "feature": "opinion_seas_risk",
+        "auc_drop": 0.0564,
+        "spread": 0.0025
+      },
+      {
+        "feature": "opinion_seas_vacc_effective",
+        "auc_drop": 0.0457,
+        "spread": 0.0017
+      },
+      {
+        "feature": "age_group_ord",
+        "auc_drop": 0.0277,
+        "spread": 0.0021
+      },
+      {
+        "feature": "doctor_recc_seasonal",
+        "auc_drop": 0.0218,
+        "spread": 0.0015
+      },
+      {
+        "feature": "doctor_x_risk_seasonal",
+        "auc_drop": 0.0099,
+        "spread": 0.0014
+      },
+      {
+        "feature": "opinion_seas_sick_from_vacc",
+        "auc_drop": 0.0097,
+        "spread": 0.0009
+      },
+      {
+        "feature": "health_insurance_missing",
+        "auc_drop": 0.0046,
+        "spread": 0.0005
+      },
+      {
+        "feature": "employment_industry",
+        "auc_drop": 0.0044,
+        "spread": 0.0004
+      },
+      {
+        "feature": "education_ord",
+        "auc_drop": 0.0019,
+        "spread": 0.0006
+      },
+      {
+        "feature": "health_worker",
+        "auc_drop": 0.0016,
+        "spread": 0.0005
+      },
+      {
+        "feature": "health_insurance",
+        "auc_drop": 0.0014,
+        "spread": 0.0003
+      },
+      {
+        "feature": "race",
+        "auc_drop": 0.0013,
+        "spread": 0.0002
+      }
+    ],
+    "all": [
+      {
+        "feature": "opinion_seas_risk",
+        "auc_drop": 0.0564,
+        "spread": 0.0025
+      },
+      {
+        "feature": "opinion_seas_vacc_effective",
+        "auc_drop": 0.0457,
+        "spread": 0.0017
+      },
+      {
+        "feature": "age_group_ord",
+        "auc_drop": 0.0277,
+        "spread": 0.0021
+      },
+      {
+        "feature": "doctor_recc_seasonal",
+        "auc_drop": 0.0218,
+        "spread": 0.0015
+      },
+      {
+        "feature": "doctor_x_risk_seasonal",
+        "auc_drop": 0.0099,
+        "spread": 0.0014
+      },
+      {
+        "feature": "opinion_seas_sick_from_vacc",
+        "auc_drop": 0.0097,
+        "spread": 0.0009
+      },
+      {
+        "feature": "health_insurance_missing",
+        "auc_drop": 0.0046,
+        "spread": 0.0005
+      },
+      {
+        "feature": "employment_industry",
+        "auc_drop": 0.0044,
+        "spread": 0.0004
+      },
+      {
+        "feature": "education_ord",
+        "auc_drop": 0.0019,
+        "spread": 0.0006
+      },
+      {
+        "feature": "health_worker",
+        "auc_drop": 0.0016,
+        "spread": 0.0005
+      },
+      {
+        "feature": "health_insurance",
+        "auc_drop": 0.0014,
+        "spread": 0.0003
+      },
+      {
+        "feature": "race",
+        "auc_drop": 0.0013,
+        "spread": 0.0002
+      },
+      {
+        "feature": "priority_group",
+        "auc_drop": 0.0013,
+        "spread": 0.0003
+      },
+      {
+        "feature": "h1n1_knowledge",
+        "auc_drop": 0.0013,
+        "spread": 0.0005
+      },
+      {
+        "feature": "opinion_h1n1_sick_from_vacc",
+        "auc_drop": 0.0012,
+        "spread": 0.0003
+      },
+      {
+        "feature": "h1n1_risk_perception",
+        "auc_drop": 0.001,
+        "spread": 0.0003
+      },
+      {
+        "feature": "opinion_h1n1_vacc_effective",
+        "auc_drop": 0.001,
+        "spread": 0.0002
+      },
+      {
+        "feature": "behavioral_touch_face",
+        "auc_drop": 0.0008,
+        "spread": 0.0003
+      },
+      {
+        "feature": "rent_or_own",
+        "auc_drop": 0.0008,
+        "spread": 0.0003
+      },
+      {
+        "feature": "opinion_h1n1_risk",
+        "auc_drop": 0.0007,
+        "spread": 0.0002
+      },
+      {
+        "feature": "employment_occupation",
+        "auc_drop": 0.0005,
+        "spread": 0.0003
+      },
+      {
+        "feature": "doctor_recc_h1n1",
+        "auc_drop": 0.0005,
+        "spread": 0.0002
+      },
+      {
+        "feature": "doctor_recc_h1n1_missing",
+        "auc_drop": 0.0005,
+        "spread": 0.0001
+      },
+      {
+        "feature": "marital_status",
+        "auc_drop": 0.0004,
+        "spread": 0.0002
+      },
+      {
+        "feature": "chronic_med_condition",
+        "auc_drop": 0.0004,
+        "spread": 0.0002
+      },
+      {
+        "feature": "employment_status",
+        "auc_drop": 0.0003,
+        "spread": 0.0002
+      },
+      {
+        "feature": "rent_or_own_missing",
+        "auc_drop": 0.0003,
+        "spread": 0.0001
+      },
+      {
+        "feature": "household_children",
+        "auc_drop": 0.0003,
+        "spread": 0.0002
+      },
+      {
+        "feature": "n_missing_answers",
+        "auc_drop": 0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "doctor_x_risk_h1n1",
+        "auc_drop": 0.0002,
+        "spread": 0.0002
+      },
+      {
+        "feature": "income_poverty_missing",
+        "auc_drop": 0.0002,
+        "spread": 0.0001
+      },
+      {
+        "feature": "income_ord",
+        "auc_drop": 0.0002,
+        "spread": 0.0002
+      },
+      {
+        "feature": "sex",
+        "auc_drop": 0.0001,
+        "spread": 0.0001
+      },
+      {
+        "feature": "hhs_geo_region",
+        "auc_drop": 0.0001,
+        "spread": 0.0003
+      },
+      {
+        "feature": "behavioral_antiviral_meds",
+        "auc_drop": 0.0001,
+        "spread": 0.0
+      },
+      {
+        "feature": "h1n1_concern",
+        "auc_drop": 0.0001,
+        "spread": 0.0001
+      },
+      {
+        "feature": "preventive_behavior_score",
+        "auc_drop": 0.0001,
+        "spread": 0.0001
+      },
+      {
+        "feature": "employment_status_missing",
+        "auc_drop": 0.0001,
+        "spread": 0.0
+      },
+      {
+        "feature": "behavioral_wash_hands",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "behavioral_large_gatherings",
+        "auc_drop": 0.0,
+        "spread": 0.0001
+      },
+      {
+        "feature": "behavioral_outside_home",
+        "auc_drop": 0.0,
+        "spread": 0.0001
+      },
+      {
+        "feature": "census_msa",
+        "auc_drop": 0.0,
+        "spread": 0.0002
+      },
+      {
+        "feature": "education_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "child_under_6_months",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "household_adults_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "household_children_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "doctor_recc_seasonal_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "marital_status_missing",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "behavioral_face_mask",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "seasonal_risk_perception",
+        "auc_drop": 0.0,
+        "spread": 0.0
+      },
+      {
+        "feature": "behavioral_avoidance",
+        "auc_drop": -0.0001,
+        "spread": 0.0
+      },
+      {
+        "feature": "household_adults",
+        "auc_drop": -0.0001,
+        "spread": 0.0001
+      }
+    ]
+  }
+}
