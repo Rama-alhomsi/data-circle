@@ -56,14 +56,14 @@ Results are in `reports/eda_report.md`.
 ### Sprint 1: EDA (weeks 2-3)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 1.1 | Data quality: types, duplicates, ranges, merge features and labels | Rama + Uyazi | Each other | 0.4 | Complete |
+| 1.1 | Data quality: types, duplicates, ranges, merge features and labels | Rama | - | 0.4 | Complete |
 | 1.2 | Missing-value analysis and strategy (including missingness vs. target) | Rama + Uyazi | Each other | 1.1 | Complete |
-| 1.3 | Target distribution, imbalance, target correlation (H5, RQ4) | Rama + Uyazi | Each other | 1.1 | Complete |
-| 1.4 | Demographics vs. uptake (H2, RQ1, 2, 5) | Rama + Uyazi | Each other | 1.2 | Complete |
-| 1.5 | Opinions and risk perception vs. uptake (H1, H4) | Rama + Uyazi | Each other | 1.2 | Complete |
-| 1.6 | Behaviours, doctor recommendation, health factors vs. uptake (H3, H6, RQ3, 6) | Rama + Uyazi | Each other | 1.2 | Complete |
+| 1.3 | Target distribution, imbalance, target correlation (H5, RQ4) | Rama | - | 1.1 | Complete |
+| 1.4 | Demographics vs. uptake (H2, RQ1, 2, 5) | Rama | - | 1.2 | Complete |
+| 1.5 | Opinions and risk perception vs. uptake (H1, H4) | Rama | - | 1.2 | Complete |
+| 1.6 | Behaviours, doctor recommendation, health factors vs. uptake (H3, H6, RQ3, 6) | Rama | - | 1.2 | Complete |
 | 1.7 | Reorganise high-cardinality categoricals (`employment_*`, `hhs_geo_region`) | Rama + Uyazi | Each other | 1.2 | Complete |
-| 1.8 | Correlation analysis (Cramér's V / Spearman), multicollinearity | Rama + Uyazi | Each other | 1.4-1.6 | Complete |
+| 1.8 | Correlation analysis (Cramér's V / Spearman), multicollinearity | Rama | - | 1.4-1.6 | Complete |
 | 1.9 | Data cleaning notebook and `src/cleaning.py` (merged from both notebooks) | Uyazi + Rama | Each other | 1.2, 1.7 | Complete |
 | 1.10 | EDA report in `reports/` and 5-minute pitch 1 | Rama + Uyazi | Each other | all | Review |
 
