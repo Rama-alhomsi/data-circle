@@ -89,9 +89,9 @@ Results are in `reports/eda_report.md`.
 | 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | - | 3.1 | Complete |
 | 3.3 | Compare insights across models; relate back to H1-H6 | Rama | - | 3.2 | Complete |
 | 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | - | 3.3 | Complete |
-| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | - | 2.10 | Review |
+| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | - | 2.10 | Complete |
 | 3.6 | Public-health recommendations | Rama | - | 3.3 | Complete |
-| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | - | all | Not Started |
+| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | - | all | Complete |
 
 ## 6. Ticket template
 ```
@@ -118,7 +118,9 @@ Results are in `reports/eda_report.md`.
 - **To improve:** test XGBoost against our score (switch only if it gains more than the normal wobble of about 0.004); submit to DrivenData to see the official test score; explain which answers drive the predictions (Sprint 3).
 
 ### Sprint 3
-_To be written at the end of the sprint._
+- **Went well:** feature importance (permutation, on the hidden 20 %) and a three-model comparison gave a clear and consistent picture: doctor's recommendation, belief that the vaccine works and perceived risk lead for both vaccines; every number is saved in `reports/` and reproducible with `python src/importance.py` and `python src/insights.py`; the Streamlit dashboard shows scores, drivers, vaccination rates and a small prediction demo; limits, ethics and recommendations are written in plain language.
+- **What we learned:** answers work together (a model that cannot combine them scores about 0.02 lower); a blank insurance answer is the strongest single H1N1 signal, a survey pattern and not a cause; results show links, not causes, so recommendations are ideas to pilot.
+- **To improve:** test XGBoost against our score; submit to DrivenData for the official test score; always check `git diff` before committing so that old file versions cannot overwrite corrections.
 
 ## 8. Decision log
 | Sprint | Decision | Reason |
@@ -134,3 +136,5 @@ _To be written at the end of the sprint._
 | 2 | scikit-learn HistGradientBoosting instead of XGBoost | See `reports/modelling_decisions.md` |
 | 2 | ROC AUC as the main metric | Competition metric; independent of the class imbalance |
 | 2 | Also report a single 80/20 hold-out split (`src/holdout_check.py`) | Easy to explain to a non-technical audience; agrees with the 5-fold CV |
+| 3 | Permutation importance and plain vaccination rates instead of SHAP | Same question, simpler to explain; SHAP was not needed for the final report |
+| 3 | Recommendations phrased as ideas to pilot | The data show links, not causes |
