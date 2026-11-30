@@ -70,28 +70,28 @@ Results are in `reports/eda_report.md`.
 ### Sprint 2: Modelling (weeks 4-6)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | Mentor | 1.9 | Review |
-| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | Mentor | 1.9 | Review |
-| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | Mentor | 2.1, 2.2 | Review |
-| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Uyazi + Rama | Mentor | 2.3 | Review |
-| 2.5 | Random forest | Uyazi + Rama | Mentor | 2.3 | Review |
-| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Uyazi + Rama | Mentor | 2.3 | Review |
-| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | Mentor | 2.4-2.6 | Review |
-| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | Mentor | 2.7 | Review |
-| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | Mentor | 2.4 | Review |
-| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | Mentor | all | Review |
-| 2.11 | Optional: ensemble, XGBoost comparison, DrivenData submission | Rama | Mentor | 2.7 | Not Started |
+| 2.1 | Aggregated scores (preventive behaviour, risk perception) | Rama | - | 1.9 | Review |
+| 2.2 | Ordinal encoding (age, education, income) and one-hot for nominal columns | Rama | - | 1.9 | Review |
+| 2.3 | Preprocessing `Pipeline` / `ColumnTransformer` in `src/` | Rama | - | 2.1, 2.2 | Review |
+| 2.4 | Baseline logistic regression per target, stratified 5-fold CV | Uyazi + Rama | - | 2.3 | Review |
+| 2.5 | Random forest | Uyazi + Rama | - | 2.3 | Review |
+| 2.6 | Gradient boosting (scikit-learn HistGradientBoosting) | Uyazi + Rama | - | 2.3 | Review |
+| 2.7 | Hyperparameter tuning (RandomizedSearchCV) | Rama | - | 2.4-2.6 | Review |
+| 2.8 | Evaluation: ROC AUC, accuracy, precision, recall, F1, confusion matrix, comparison table | Rama | - | 2.7 | Review |
+| 2.9 | Experiment log (model, parameters, CV scores) in `reports/model_results.json` | Rama | - | 2.4 | Review |
+| 2.10 | `src/train_model.py`, `processed_data_dictionary.md`, modelling decisions, pitch 2 | Rama | - | all | Review |
+| 2.11 | Optional: ensemble, XGBoost comparison, DrivenData submission | Rama | - | 2.7 | Not Started |
 
 ### Sprint 3: Insights and deployment (weeks 7-9)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor | 2.7 | Complete |
-| 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | Mentor | 3.1 | Complete |
-| 3.3 | Compare insights across models; relate back to H1-H6 | Rama | Mentor | 3.2 | Complete |
-| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor | 3.3 | Complete |
-| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | Mentor | 2.10 | Not Started |
-| 3.6 | Public-health recommendations | Rama | Mentor | 3.3 | Complete |
-| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | Mentor | all | Not Started |
+| 3.1 | Feature importance (model-based and permutation), both targets | Rama | - | 2.7 | Complete |
+| 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | - | 3.1 | Complete |
+| 3.3 | Compare insights across models; relate back to H1-H6 | Rama | - | 3.2 | Complete |
+| 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | - | 3.3 | Complete |
+| 3.5 | Streamlit dashboard (optional: EDA charts, metrics, prediction demo) | Rama | - | 2.10 | Review |
+| 3.6 | Public-health recommendations | Rama | - | 3.3 | Complete |
+| 3.7 | Final README, docs cleanup, 5-minute final presentation | Rama | - | all | Not Started |
 
 ## 6. Ticket template
 ```
