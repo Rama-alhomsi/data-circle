@@ -55,6 +55,16 @@ Download the four CSV files from DrivenData into `data/`: `training_set_features
    ```
    Tabs: Overview (scores and cut-offs), What matters most, Vaccination by answer, Try it, Limits.
 
+   | Overview | What matters most |
+   |---|---|
+   | ![Overview](reports/figures/dashboard_overview.png) | ![What matters most](reports/figures/dashboard_what_matters.png) |
+
+   | Vaccination by answer | Try it |
+   |---|---|
+   | ![Vaccination by answer](reports/figures/dashboard_by_answer.png) | ![Try it](reports/figures/dashboard_try_it.png) |
+
+   ![Limits](reports/figures/dashboard_limits.png)
+
 ## 5. Key findings
 | Sprint | Summary |
 |---|---|
