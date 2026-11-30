@@ -13,8 +13,9 @@ Predict whether respondents of the 2009 National H1N1 Flu Survey (NHFS, CDC) rec
 ```
 ├── data/            # data_dictionary.md, processed_data_dictionary.md (download the CSV files from DrivenData; they are git-ignored)
 ├── notebooks/       # numbered notebooks, one per step
-├── reports/         # eda_report.md, cleaning_changes.md, modelling_decisions.md, model_results.json
-├── src/             # reusable code: cleaning, features, hypothesis tests, modelling, training
+├── reports/         # eda_report.md, cleaning_changes.md, modelling_decisions.md, insights.md, limitations_and_recommendations.md, result files (.json) and figures/
+├── src/             # reusable code: cleaning, features, hypothesis tests, modelling, training, importance, insights
+├── dashboard/       # Streamlit app (app.py)
 ├── requirements.txt
 ├── workflow.md      # plan, tickets, retrospectives, decision log
 └── README.md
@@ -47,14 +48,19 @@ Download the four CSV files from DrivenData into `data/`: `training_set_features
    python src/train_model.py
    ```
    This creates `models/*.joblib` and `data/processed/submission.csv` (both git-ignored).
-3. Dashboard (Sprint 3): `streamlit run src/app.py`
+3. Sprint 3 analyses (about 2 and 3 minutes): `python src/importance.py` writes `reports/feature_importance.json` and the charts in `reports/figures/`; `python src/insights.py` writes `reports/insights.json`.
+4. Dashboard (needs the two training CSV files in `data/`; the first load trains the final models, about 10 seconds):
+   ```bash
+   streamlit run dashboard/app.py
+   ```
+   Tabs: Overview (scores and cut-offs), What matters most, Vaccination by answer, Try it, Limits.
 
 ## 5. Key findings
 | Sprint | Summary |
 |---|---|
 | 1: EDA | About 21 % got the H1N1 vaccine and 47 % the seasonal one. A **doctor's recommendation** is the strongest factor for H1N1 (+40 percentage points), followed by perceived risk and perceived vaccine effectiveness. **Age** matters a lot for seasonal flu (28 % at 18-34, 67 % at 65+) but little for H1N1. Skipped questions carry information (missing insurance answer: 11 % vs 30 % H1N1 uptake). Details: `reports/eda_report.md` |
 | 2: Modelling | Gradient boosting is best: **mean ROC AUC 0.867** (H1N1 0.872, seasonal 0.863, 5-fold CV). Logistic regression is only about 0.008 to 0.009 behind. On a single 80/20 hold-out split the tuned model scores 0.866 for both targets (`reports/holdout_results.json`). Missing-value flags helped; engineered scores changed the AUC by less than 0.001. Details: `reports/modelling_decisions.md` |
-| 3: Insights | _To be completed_ |
+| 3: Insights | The three model types agree on what matters. For **H1N1**: the doctor's recommendation, the belief that the vaccine works and perceived risk. For **seasonal flu**: perceived risk, belief that the vaccine works, then age and the doctor's recommendation. A recommendation goes with 53 % uptake for H1N1 (14 % without) and 73 % for seasonal flu (35 % without). Answers work together: a boosting model that cannot combine them scores about 0.02 lower. A blank insurance answer is the biggest single H1N1 signal, a survey pattern and not a cause. Details: `reports/insights.md`; limits, ethics and recommendations: `reports/limitations_and_recommendations.md` |
 
 ## 6. Ethics and data use
 Per CDC guidelines the data is used for statistical analysis only; we do not try to identify individuals or link the data with other identifiable datasets. The data is self-reported and old (2009 to 2010), missing answers are not random, and the model finds associations, not causes. Do not use it to make decisions about individuals.
@@ -62,12 +68,5 @@ Per CDC guidelines the data is used for statistical analysis only; we do not try
 ## 7. Contributors
 | Name | Focus |
 |---|---|
-| Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation |
+| Rama Alhomsi | Project lead: EDA, hypothesis tests, cleaning, feature engineering, modelling, tuning, evaluation, feature importance, insights, dashboard, recommendations |
 | Uyazi Dube | Sprint 1 with Rama (cleaning notebook, merged into `src/cleaning.py`); Sprint 2: baseline comparison of logistic regression, random forest and gradient boosting |
-
-## Dashboard (Sprint 3)
-```bash
-cd projects/flu-predictors
-streamlit run dashboard/app.py
-```
-Shows the scores on the hidden 20 %, what the model relies on, vaccination rates by answer, a small "try it" demo and the limits. Needs the two training CSV files in `data/`.
