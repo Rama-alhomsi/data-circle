@@ -1,0 +1,66 @@
+{
+  "h1n1_vaccine": {
+    "n_train": 21365,
+    "n_test": 5342,
+    "roc_auc": {
+      "logreg": 0.8544,
+      "rf": 0.8577,
+      "hgb": 0.8645,
+      "hgb_tuned": 0.8656
+    },
+    "threshold_0.50": {
+      "threshold": 0.5,
+      "accuracy": 0.852,
+      "precision": 0.714,
+      "recall": 0.505,
+      "f1": 0.592,
+      "TN": 3978,
+      "FP": 229,
+      "FN": 562,
+      "TP": 573
+    },
+    "threshold_0.30": {
+      "threshold": 0.3,
+      "accuracy": 0.827,
+      "precision": 0.579,
+      "recall": 0.683,
+      "f1": 0.627,
+      "TN": 3644,
+      "FP": 563,
+      "FN": 360,
+      "TP": 775
+    }
+  },
+  "seasonal_vaccine": {
+    "n_train": 21365,
+    "n_test": 5342,
+    "roc_auc": {
+      "logreg": 0.8573,
+      "rf": 0.8585,
+      "hgb": 0.8641,
+      "hgb_tuned": 0.8655
+    },
+    "threshold_0.50": {
+      "threshold": 0.5,
+      "accuracy": 0.788,
+      "precision": 0.788,
+      "recall": 0.746,
+      "f1": 0.766,
+      "TN": 2355,
+      "FP": 500,
+      "FN": 632,
+      "TP": 1855
+    },
+    "threshold_0.30": {
+      "threshold": 0.3,
+      "accuracy": 0.765,
+      "precision": 0.697,
+      "recall": 0.875,
+      "f1": 0.776,
+      "TN": 1911,
+      "FP": 944,
+      "FN": 312,
+      "TP": 2175
+    }
+  }
+}

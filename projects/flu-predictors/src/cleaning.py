@@ -59,11 +59,17 @@ RANGES = {
 }
 
 
+def _text_columns(df: pd.DataFrame) -> list:
+    """Names of the text columns (works with old 'object' and new pandas 3 'str' dtypes)."""
+    return [c for c in df.columns
+            if not pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_bool_dtype(df[c])]
+
+
 # --- 1. tidy text (Uyazi) -----------------------------------------------------------------------
 def tidy_text(df: pd.DataFrame) -> pd.DataFrame:
     """Strip and collapse whitespace in text columns (e.g. 'MSA, Not Principle  City')."""
     out = df.copy()
-    for col in out.select_dtypes(include=["object", "string"]).columns:
+    for col in _text_columns(out):
         out[col] = (out[col].astype("string")
                     .str.strip()
                     .str.replace(r"\s+", " ", regex=True))
@@ -144,7 +150,7 @@ def clean(df: pd.DataFrame, keep: dict | None = None) -> pd.DataFrame:
         out.loc[not_working & out[col].isnull(), col] = NOT_EMPLOYED
 
     # c) remaining text gaps -> explicit category
-    text_cols = out.select_dtypes(include=["object", "string"]).columns
+    text_cols = _text_columns(out)
     out[text_cols] = out[text_cols].fillna(MISSING)
 
     # d) tiny job codes -> "Other" (levels learned from the training set)

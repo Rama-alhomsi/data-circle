@@ -50,19 +50,29 @@ data-circle/
         ├── notebooks/
         │   ├── 01_exploratory_data_analysis_rama.ipynb
         │   ├── 02_data_cleaning_rama_uyazi.ipynb
-        │   └── 03_hypothesis_testing_rama.ipynb
+        │   ├── 03_hypothesis_testing_rama.ipynb
+        │   ├── 04_feature_engineering_rama.ipynb
+        │   ├── 05_baseline_models_rama.ipynb
+        │   └── 06_tuning_and_evaluation_rama.ipynb
         ├── reports/
         │   ├── eda_report.md
-        │   └── cleaning_changes.md
+        │   ├── cleaning_changes.md
+        │   ├── modelling_decisions.md
+        │   ├── model_results.json
+        │   └── holdout_results.json
         ├── src/
         │   ├── cleaning.py
-        │   └── hypothesis.py
+        │   ├── features.py
+        │   ├── hypothesis.py
+        │   ├── modeling.py
+        │   ├── holdout_check.py
+        │   └── train_model.py
         ├── requirements.txt
         ├── workflow.md
         └── README.md
 ```
 
-The machine learning notebook is being developed and reviewed separately before being integrated into the main branch.
+Models: gradient boosting reaches a mean ROC AUC of about 0.87 (5-fold CV and a hidden 20 % hold-out). See `projects/flu-predictors/reports/modelling_decisions.md`.
 
 ## Technologies and Tools
 
@@ -78,7 +88,7 @@ The machine learning notebook is being developed and reviewed separately before 
 
 The project follows the DrivenData competition evaluation metric: the mean ROC AUC across the two vaccination targets.
 
-Model performance and statistical findings will be documented after validation and evaluation.
+Results: mean ROC AUC about 0.866 on a hidden 20 % test split and 0.867 in 5-fold cross-validation (training data only; not yet scored on DrivenData).
 
 ## Limitations
 
@@ -94,8 +104,9 @@ Model performance and statistical findings will be documented after validation a
 | Exploratory Data Analysis | Available |
 | Data Cleaning and Preparation | Available |
 | Statistical Hypothesis Testing | Available |
-| Machine Learning | In progress |
-| Model Evaluation and Interpretation | In progress |
+| Machine Learning | Available |
+| Model Evaluation | Available |
+| Interpretation and Dashboard (Sprint 3) | Planned |
 
 ## Data Source
 

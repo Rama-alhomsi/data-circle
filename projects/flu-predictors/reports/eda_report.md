@@ -1,6 +1,6 @@
 # Sprint 1 Report: Exploratory Data Analysis
 
-**Author:** Rama Alhomsi (data cleaning with Uyazi Dube, Sprint 1) · **Project:** Flu Predictors · **Data:** National 2009 H1N1 Flu Survey (CDC)
+**Team:** Rama Alhomsi and Uyazi Dube · **Project:** Flu Predictors · **Data:** National 2009 H1N1 Flu Survey (CDC)
 
 Notebooks: `01_exploratory_data_analysis_rama`, `02_data_cleaning_rama_uyazi`, `03_hypothesis_testing_rama`.
 All numbers below come from the training data (26,707 respondents) and can be reproduced by running these notebooks.
