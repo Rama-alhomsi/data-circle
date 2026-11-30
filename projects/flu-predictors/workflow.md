@@ -85,7 +85,7 @@ Results are in `reports/eda_report.md`.
 ### Sprint 3: Insights and deployment (weeks 7-9)
 | ID | Title | Owner | Reviewer | Depends on | Status |
 |---|---|---|---|---|---|
-| 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor | 2.7 | Not Started |
+| 3.1 | Feature importance (model-based and permutation), both targets | Rama | Mentor | 2.7 | Complete |
 | 3.2 | Non-linearity and interactions (SHAP if feasible) | Rama | Mentor | 3.1 | Not Started |
 | 3.3 | Compare insights across models; relate back to H1-H6 | Rama | Mentor | 3.2 | Not Started |
 | 3.4 | Limitations: what the model and data cannot explain, biases, ethics | Rama | Mentor | 3.3 | Not Started |
